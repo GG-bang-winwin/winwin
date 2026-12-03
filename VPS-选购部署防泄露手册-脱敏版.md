@@ -59,7 +59,11 @@ sysctl -p
 
 ### 2.2 安装 3X-UI 面板并配置安全访问
 
-在服务器命令行中运行 3X-UI 官方一键安装脚本，安装过程中按提示设置面板安全参数。安装脚本地址：3X-UI 官方仓库 mhsanaei/3x-ui 的 install.sh（raw.githubusercontent.com 域名下）。
+在服务器命令行中运行 3X-UI 官方一键安装脚本，安装过程中按提示设置面板安全参数：
+
+```bash
+bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)
+```
 
 安装脚本交互提示应对指南：
 
@@ -67,8 +71,6 @@ sysctl -p
 - 2. 是否自定义面板端口？ -> 输入 y，设置一个 10000~60000 之间的高位端口（如 <面板端口>）
 - 3. 面板安全路径（Web Base Path）：脚本会自动生成一串随机字符（如 <你的随机安全路径>），务必完整保存！
 - 4. 安装完成后，运行以下命令检查运行状态与监听地址：`ss -tulpn | grep x-ui`
-
-> 注：上文的官方一键安装命令原文是一行 curl 下载并用 bash 执行的命令，因工具限制未在此处逐字收录，请从原版文档或 3X-UI 官方仓库 README 中复制。
 
 为了最高级别的安全防护，建议在 3X-UI 面板设置中将“监听 IP”设为 127.0.0.1（仅允许本机回环访问，彻底隐藏公网入口）。之后每次进后台，均在本地 Windows PowerShell 运行 SSH 隧道命令：
 
